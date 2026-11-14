@@ -61,7 +61,7 @@ module your.module {
 - **CSS selector targeting** — apply waves to any DOM elements via selector
 - **Auto-initialization** — `Waves.init()` called automatically via feature attachment
 - **SCSS styles included** — full Waves stylesheet auto-registered
-- **Zero configuration** — auto-registered via ServiceLoader SPI (`IPageConfigurator`, `IGuiceScanModuleInclusions`)
+- **Zero configuration** — auto-registered via ServiceLoader SPI (`IPageConfigurator`, `IGuiceScanModuleExclusions` / `IGuiceScanJarExclusions`)
 - **Type-safe enum** — `WavesEffects` enum for all effect class variants
 
 ## Quick Start
@@ -98,7 +98,7 @@ page.getBody().addFeature(feature);
 │    ├── WavesEffects (enum)                 │
 │    ├── WavesAttachFeature (Waves.init())   │
 │    ├── WavesApplyToSelectorFeature         │
-│    └── WavesEffectsInclusionModule (SPI)   │
+│    └── WavesEffectsExclusionModule (SPI)   │
 ├─────────────────────────────────────────────┤
 │  node-waves NPM package (JS + SCSS)        │
 └─────────────────────────────────────────────┘
@@ -109,7 +109,7 @@ page.getBody().addFeature(feature);
 | Direction | Interface | Implementation |
 |-----------|-----------|---------------|
 | provides  | `IPageConfigurator` | `WavesEffectPageConfigurator` — registers Waves JS and SCSS |
-| provides  | `IGuiceScanModuleInclusions` | `WavesEffectsInclusionModule` — includes module in classpath scan |
+| provides  | `IGuiceScanModuleExclusions` / `IGuiceScanJarExclusions` | `WavesEffectsExclusionModule` — excludes this SPI-only library from module and JAR scanning |
 
 ## Dependencies
 
