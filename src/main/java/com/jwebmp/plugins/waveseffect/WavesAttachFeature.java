@@ -5,19 +5,15 @@ import com.jwebmp.core.base.ComponentHierarchyBase;
 import com.jwebmp.core.base.html.interfaces.GlobalFeatures;
 import com.jwebmp.core.htmlbuilder.javascript.JavaScriptPart;
 
-public class WavesAttachFeature
-		extends Feature<GlobalFeatures, JavaScriptPart<?>,WavesAttachFeature>
-{
-	private static final String query = "Waves.init();";
+public class WavesAttachFeature extends Feature<GlobalFeatures, JavaScriptPart<?>, WavesAttachFeature> {
+    private static final String query = "Waves.init();";
 
-	public WavesAttachFeature(ComponentHierarchyBase component)
-	{
-		super("WavesAttachTypeFeature", component);
-	}
+    public WavesAttachFeature(ComponentHierarchyBase component) {
+        super("WavesAttachTypeFeature", component);
+    }
 
-	@Override
-	protected void assignFunctionsToComponent()
-	{
-		addQuery(WavesAttachFeature.query);
-	}
+    @Override
+    protected void assignFunctionsToComponent() {
+        addQuery(WavesAttachFeature.query);
+    }
 }

@@ -12,9 +12,11 @@ import com.jwebmp.core.services.IPageConfigurator;
  * Waves Effect page configurator — registers Waves.js click-ripple effect
  * scripts and styles for material-design-style button/element feedback.
  */
-@PluginInformation(pluginName = "Waves Effect",
+@PluginInformation(
+        pluginName = "Waves Effect",
         pluginUniqueName = "waves",
-        pluginDescription = "Click-effect inspired by Google Material Design — adds ripple animations to any element on click/tap.",
+        pluginDescription =
+                "Click-effect inspired by Google Material Design — adds ripple animations to any element on click/tap.",
         pluginVersion = "0.7.6",
         pluginDependancyUniqueIDs = "",
         pluginCategories = "effects, animation, material",
@@ -30,23 +32,18 @@ import com.jwebmp.core.services.IPageConfigurator;
         pluginGroupId = "com.jwebmp.plugins",
         pluginArtifactId = "waveseffect",
         pluginModuleName = "com.jwebmp.plugins.waveseffect",
-        pluginStatus = PluginStatus.Released
-)
+        pluginStatus = PluginStatus.Released)
 @TsDependency(value = "node-waves", version = "^0.7.6")
 @NgScript("node_modules/node-waves/src/js/waves.js")
 @NgStyleSheet("node_modules/node-waves/src/scss/waves.scss")
-public class WavesEffectPageConfigurator
-        implements IPageConfigurator<WavesEffectPageConfigurator>
-{
+public class WavesEffectPageConfigurator implements IPageConfigurator<WavesEffectPageConfigurator> {
     @Override
-    public IPage<?> configure(IPage<?> page)
-    {
+    public IPage<?> configure(IPage<?> page) {
         return page;
     }
 
     @Override
-    public boolean enabled()
-    {
+    public boolean enabled() {
         return true;
     }
 }

@@ -4,8 +4,7 @@ import static com.guicedee.modules.services.jsonrepresentation.json.StaticString
 import static com.guicedee.modules.services.jsonrepresentation.json.StaticStrings.CHAR_UNDERSCORE;
 
 @SuppressWarnings("unused")
-public enum WavesEffects
-{
+public enum WavesEffects {
     Waves_Effect,
     Waves_Light,
     Waves_Circle,
@@ -14,9 +13,7 @@ public enum WavesEffects
     Waves_Block;
 
     @Override
-    public String toString()
-    {
-        return name().toLowerCase()
-                     .replace(CHAR_UNDERSCORE, CHAR_DASH);
+    public String toString() {
+        return name().toLowerCase().replace(CHAR_UNDERSCORE, CHAR_DASH);
     }
 }
