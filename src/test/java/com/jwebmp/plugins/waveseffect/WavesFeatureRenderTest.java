@@ -93,4 +93,22 @@ class WavesFeatureRenderTest {
         assertTrue(script(page).contains("Waves.attach('.new',['waves-button']);"), script(page));
         assertFalse(script(page).contains(".old"));
     }
+
+    @Test
+    void aNullOrBlankSelectorIsRejectedBecauseTheBrowserWouldThrowAndStopThePageScript() {
+        assertThrows(IllegalArgumentException.class, () -> new WavesApplyToSelectorFeature(null));
+        assertThrows(IllegalArgumentException.class, () -> new WavesApplyToSelectorFeature(""));
+        assertThrows(IllegalArgumentException.class, () -> new WavesApplyToSelectorFeature("   ", WavesEffects.Waves_Light));
+        WavesApplyToSelectorFeature feature = new WavesApplyToSelectorFeature(".ok");
+        assertThrows(IllegalArgumentException.class, () -> feature.setSelector(" "));
+        assertEquals(".ok", feature.getSelector(), "a rejected value leaves the selector alone");
+    }
+
+    @Test
+    void nullEffectClassesAreIgnored() {
+        Page<?> page = newPage();
+        page.getBody().addFeature(new WavesApplyToSelectorFeature(".btn", WavesEffects.Waves_Light, null));
+
+        assertTrue(script(page).contains("Waves.attach('.btn',['waves-light']);"), script(page));
+    }
 }

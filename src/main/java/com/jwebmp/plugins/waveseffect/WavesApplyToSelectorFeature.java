@@ -21,17 +21,35 @@ public class WavesApplyToSelectorFeature
      *
      * @param selector the CSS selector of the elements to apply the effect to, for example {@code .btn}; a selector that
      *                 is already a quoted JavaScript string is used as it is
-     * @param classes  the effect classes to add to the matched elements
+     * @param classes  the effect classes to add to the matched elements; null entries are ignored
+     * @throws IllegalArgumentException when the selector is null or blank, because the browser rejects an empty selector
+     *                                  with a SyntaxError that stops the rest of the page script
      */
     public WavesApplyToSelectorFeature(String selector, WavesEffects... classes) {
         super("WavesApplyToSelectorFeature");
-        this.selector = selector;
+        this.selector = requireSelector(selector);
         if (classes != null) {
             setClasses(new LinkedHashSet<>());
             for (WavesEffects aClass : classes) {
-                getClasses().add(aClass);
+                if (aClass != null) {
+                    getClasses().add(aClass);
+                }
             }
         }
+    }
+
+    /**
+     * Rejects a selector that no browser accepts.
+     *
+     * @param selector the selector to check
+     * @return the selector
+     * @throws IllegalArgumentException when the selector is null or blank
+     */
+    private static String requireSelector(String selector) {
+        if (selector == null || selector.isBlank()) {
+            throw new IllegalArgumentException("a Waves selector may not be null or blank");
+        }
+        return selector;
     }
 
     /**
@@ -96,9 +114,10 @@ public class WavesApplyToSelectorFeature
      *
      * @param selector the selector, for example {@code .btn}
      * @return this feature
+     * @throws IllegalArgumentException when the selector is null or blank
      */
     public WavesApplyToSelectorFeature setSelector(String selector) {
-        this.selector = selector;
+        this.selector = requireSelector(selector);
         return this;
     }
 }
